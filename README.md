@@ -7,6 +7,7 @@ DSH（DeepSeek Harness）Web 插件：监控各模型 Token 用量。
 - **总量卡片**：所选天数内，所有模型加在一起的总 Token 用量，并拆分输入 / 输出 / 缓存读取 / 缓存写入。
 
 A DSH web plugin for model token usage monitoring: daily heatmap, model treemap, and total token usage for the selected day range.
+<img width="1302" height="1092" alt="image" src="https://github.com/user-attachments/assets/1821bb3b-b5e6-4c77-b4c1-0867930d67fb" />
 
 ## 安装 / Install
 
