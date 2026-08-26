@@ -67,3 +67,39 @@ test('an empty persisted history starts fresh', () => {
   assert.deepEqual(state.store.watermarks, {})
   rmSync(home, { recursive: true, force: true })
 })
+
+test('skips inherited fork-seed usage in subagent sessions', () => {
+  const { home, state } = freshState()
+  const seedUsage = {
+    seq: 0,
+    time: Date.UTC(2026, 7, 10, 10, 0, 0),
+    type: 'assistant/message',
+    data: { turn: 1, step: 1, usage: { inputTokens: 999, outputTokens: 999 } },
+  }
+  const childHeader = {
+    seq: 1,
+    time: Date.UTC(2026, 7, 11, 9, 0, 0),
+    type: 'request/header',
+    data: { header: { config: { model: 'deepseek-chat' } } },
+  }
+  const childUsage = {
+    seq: 2,
+    time: Date.UTC(2026, 7, 11, 9, 0, 1),
+    type: 'assistant/message',
+    data: { turn: 2, step: 1, usage: { inputTokens: 20, outputTokens: 10 } },
+  }
+  const live = session('child', [seedUsage, childHeader, childUsage])
+  live.header = {
+    id: 'child',
+    version: 0,
+    createdAt: Date.UTC(2026, 7, 11, 8, 59, 0),
+    origin: 'subagent',
+    delegationDepth: 1,
+    seedLength: 1,
+  }
+  state.adopt(live)
+
+  assert.equal(state.store.days['2026-08-10'], undefined)
+  assert.equal(state.store.days['2026-08-11'].tokens, 30)
+  rmSync(home, { recursive: true, force: true })
+})

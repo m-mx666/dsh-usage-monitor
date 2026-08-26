@@ -3,7 +3,7 @@
 DSH（DeepSeek Harness）Web 插件：监控各模型 Token 用量。
 
 - **每日热力图**：一天一个小方块，按周均匀排列（不是一整块），可拖拽选择任意天数。
-- **模型树状图**：所选天数内，各模型 Token 占比。
+- **模型占比环图**：所选天数内，各模型 Token 占比。
 - **总量卡片**：所选天数内，所有模型加在一起的总 Token 用量，并拆分输入 / 输出 / 缓存读取 / 缓存写入。
 
 A DSH web plugin for model token usage monitoring: daily heatmap, model treemap, and total token usage for the selected day range.
